@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,13 +10,21 @@ const inter = Inter({
   display: "swap",
 });
 
+// Titres : géométrique et très gras, comme sur les maquettes
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Vroom — L'assistance auto nouvelle génération",
+    default: "Vroom — La liberté de rouler, en toute confiance",
     template: "%s | Vroom",
   },
   description:
-    "Vroom connecte les automobilistes à des professionnels de l'assistance automobile proches : batterie, crevaison, remorquage, diagnostic. Et aide les mécaniciens et dépanneurs à développer leur activité avec Vroom Pro.",
+    "Vroom, votre partenaire automobile au quotidien : assistance, entretien et intervention à domicile par des professionnels vérifiés près de chez vous. Et Vroom Pro pour les mécaniciens et dépanneurs qui veulent développer leur activité.",
   keywords: [
     "Vroom",
     "assistance automobile",
@@ -25,12 +33,12 @@ export const metadata: Metadata = {
     "dépanneuse",
     "mécanicien mobile",
     "application dépannage",
-    "Sophia Antipolis",
+    "Nîmes",
   ],
   openGraph: {
-    title: "Vroom — L'assistance auto nouvelle génération",
+    title: "Vroom — La liberté de rouler, en toute confiance",
     description:
-      "Une panne ne devrait jamais être un moment de solitude. Trouvez un professionnel proche en quelques clics.",
+      "Une panne, un doute ou un besoin d'entretien ? Vroom vous met en relation avec un professionnel fiable, près de vous.",
     type: "website",
     locale: "fr_FR",
     siteName: "Vroom",
@@ -40,10 +48,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={`${inter.variable} ${montserrat.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <Header />
-        <main className="flex-1 pt-[72px]">{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

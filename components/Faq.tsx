@@ -7,43 +7,58 @@ export type FaqItem = { q: string; a: string };
 
 export const FAQ_PARTICULIERS: FaqItem[] = [
   {
-    q: "Comment fonctionne Vroom ?",
-    a: "Vous décrivez votre problème dans l'application en répondant à quelques questions guidées. Les professionnels vérifiés autour de vous reçoivent la demande et vous envoient leur devis. Vous choisissez celui qui vous convient, vous payez dans l'app et vous suivez l'arrivée du pro en temps réel.",
+    q: "Quels types de pannes peuvent être pris en charge ?",
+    a: "Batterie à plat, crevaison, remorquage jusqu'au garage de votre choix (hors autoroute), entretien courant (vidange, plaquettes, disques, révision simple) et vérification du véhicule. Les prestations disponibles dépendent des professionnels présents dans votre secteur.",
   },
   {
-    q: "Combien ça coûte ?",
-    a: "Le prix est fixé par le professionnel dans son devis, et vous le voyez avant d'accepter. Pas de frais cachés : vous ne payez que l'intervention que vous avez validée.",
+    q: "Comment est calculé le tarif ?",
+    a: "Chaque professionnel fixe son prix dans le devis qu'il vous envoie. Vous voyez le montant avant d'accepter et vous comparez les devis reçus : vous ne payez que l'intervention que vous avez validée.",
   },
   {
-    q: "Où Vroom est-il disponible ?",
-    a: "Aujourd'hui à Nîmes, à Alès et dans un rayon d'environ 25 km autour. Nous ouvrons de nouvelles villes progressivement : si votre zone n'est pas encore couverte, l'application vous le dit tout de suite.",
+    q: "En combien de temps un professionnel intervient-il ?",
+    a: "Votre demande part immédiatement aux professionnels disponibles autour de vous. Le délai dépend de leur distance et de leurs disponibilités ; une fois le devis accepté, vous suivez l'intervention dans l'application.",
   },
   {
-    q: "Les professionnels sont-ils vérifiés ?",
-    a: "Oui. Chaque mécanicien ou dépanneur est validé par l'équipe Vroom (entreprise, SIRET, spécialités) avant de pouvoir recevoir des demandes, et il est noté par les clients après chaque intervention.",
-  },
-  {
-    q: "Comment je paie ?",
+    q: "Comment se passe le paiement ?",
     a: "Par carte bancaire, directement dans l'application, de façon sécurisée. Vous n'avez rien à régler en liquide au professionnel.",
   },
   {
-    q: "Puis-je annuler une demande ?",
-    a: "Oui, gratuitement tant qu'aucun professionnel n'a été confirmé. Une fois le pro en route, l'annulation coûte 5 € pour dédommager son déplacement.",
+    q: "Puis-je choisir mon garage ?",
+    a: "Oui. Vous choisissez le professionnel parmi les devis reçus, et pour un remorquage vous indiquez le garage vers lequel votre véhicule doit être conduit.",
+  },
+];
+
+export const FAQ_CONTACT: FaqItem[] = [
+  {
+    q: "Comment fonctionne Vroom ?",
+    a: "Vous décrivez votre besoin dans l'application. Les professionnels vérifiés autour de vous vous envoient leur devis, vous choisissez celui qui vous convient et vous payez dans l'app. Tout le parcours est détaillé sur la page Particuliers.",
+  },
+  {
+    q: "Quels services sont disponibles ?",
+    a: "Batterie, crevaison, entretien, remorquage (hors autoroute) et vérification du véhicule, selon les professionnels disponibles dans votre secteur.",
+  },
+  {
+    q: "Comment devenir partenaire Vroom ?",
+    a: "Laissez-nous vos coordonnées via le formulaire en choisissant « Professionnel » : nous vous recontactons pour vérifier votre activité (SIRET, spécialités) et activer votre compte Vroom Pro.",
+  },
+  {
+    q: "Dans quelles villes intervenez-vous ?",
+    a: "Nous commençons à Nîmes, Montpellier et Avignon, et développons progressivement le service dans la région. Marseille, Toulouse et Nice arrivent bientôt.",
   },
 ];
 
 export const FAQ_PRO: FaqItem[] = [
   {
     q: "Combien coûte Vroom Pro ?",
-    a: "69,90 € par mois, sans engagement, avec 30 jours offerts pour essayer. Vous pouvez arrêter quand vous voulez depuis l'application.",
+    a: "Aucun abonnement, aucun frais fixe. Vroom prend uniquement une commission de 15 % sur les interventions réalisées via l'application.",
   },
   {
     q: "Dois-je accepter toutes les demandes ?",
-    a: "Non. Vous voyez les demandes proches de vous et vous envoyez un devis uniquement pour celles qui vous intéressent, au prix que vous fixez.",
+    a: "Non. Vous recevez les demandes de votre zone, selon vos disponibilités, et vous ne répondez qu'à celles qui vous intéressent. Vous pouvez aussi vous mettre en pause à tout moment.",
   },
   {
     q: "Comment suis-je payé ?",
-    a: "Le client paie dans l'application quand il accepte votre devis. Le montant est versé sur votre compte bancaire via Stripe, notre partenaire de paiement sécurisé.",
+    a: "Le client paie dans l'application. Le montant, déduction faite de la commission, est versé sur votre compte bancaire via Stripe, notre partenaire de paiement sécurisé.",
   },
   {
     q: "Qui peut devenir partenaire ?",
@@ -51,37 +66,45 @@ export const FAQ_PRO: FaqItem[] = [
   },
   {
     q: "Dans quelles zones ?",
-    a: "Les demandes arrivent aujourd'hui à Nîmes, Alès et environ 25 km autour. D'autres villes ouvrent progressivement.",
+    a: "Les demandes arrivent aujourd'hui à Nîmes, Montpellier et Avignon. D'autres villes ouvrent progressivement.",
   },
 ];
 
-export default function Faq({ items = FAQ_PARTICULIERS }: { items?: FaqItem[] }) {
-  const [openIdx, setOpenIdx] = useState<number>(0);
+export default function Faq({
+  items = FAQ_PARTICULIERS,
+  variant = "cards",
+}: {
+  items?: FaqItem[];
+  /** cards : lignes encadrées (Particuliers) ; lines : liste à filets (Contact) */
+  variant?: "cards" | "lines";
+}) {
+  const [openIdx, setOpenIdx] = useState<number>(-1);
   return (
-    <div className="space-y-3">
+    <div className={variant === "cards" ? "space-y-3" : "divide-y divide-white/10"}>
       {items.map((f, i) => {
         const open = openIdx === i;
         return (
-          <div key={f.q} className={`card overflow-hidden transition-colors ${open ? "border-vroom-yellow/40" : ""}`}>
+          <div
+            key={f.q}
+            className={
+              variant === "cards"
+                ? `overflow-hidden rounded-xl border bg-vroom-card transition-colors ${open ? "border-vroom-yellow/40" : "border-white/10"}`
+                : ""
+            }
+          >
             <button
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+              className={`flex w-full items-center justify-between gap-4 text-left ${variant === "cards" ? "px-5 py-3.5" : "px-1 py-4"}`}
               onClick={() => setOpenIdx(open ? -1 : i)}
               aria-expanded={open}
             >
-              <span className="text-sm font-bold text-white md:text-[15px]">{f.q}</span>
-              <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-vroom-yellow/50 text-vroom-yellow transition-transform duration-300 ${
-                  open ? "rotate-180 bg-vroom-yellow/10" : ""
-                }`}
-              >
-                <IconChevronDown className="h-4 w-4" />
-              </span>
+              <span className="text-sm font-medium text-white md:text-[15px]">{f.q}</span>
+              <IconChevronDown
+                className={`h-5 w-5 shrink-0 text-zinc-300 transition-transform duration-300 ${open ? "rotate-180 text-vroom-yellow" : ""}`}
+              />
             </button>
-            <div
-              className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-            >
+            <div className={`grid transition-all duration-300 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-zinc-400">{f.a}</p>
+                <p className={`text-sm leading-relaxed text-zinc-400 ${variant === "cards" ? "px-5 pb-4" : "px-1 pb-4"}`}>{f.a}</p>
               </div>
             </div>
           </div>

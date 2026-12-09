@@ -1,24 +1,26 @@
 # Vroom — Site vitrine
 
 Site vitrine de **Vroom**, l'assistance auto nouvelle génération (particuliers & pros / Vroom Pro).
-Design inspiré des maquettes validées (fond noir, accent jaune `#FFD60A`).
+Design : kit designer de déc. 2026 (`design/maquettes/`, 5 pages) — fond noir, accent jaune `#FFD60A`, titres en Montserrat.
 
 ## Stack
 
 - **Next.js 14** (App Router) + **React 18** + **TypeScript**
 - **Tailwind CSS 3.4**
-- Images : photos des maquettes client (`design/maquettes/`) extraites par `scripts/extract-photos.py` → `public/images/photos/*.jpg`
+- Images : photos des maquettes du kit (`design/maquettes/`) extraites et upscalées (Real-ESRGAN) par `scripts/extract-photos.py` → `public/images/photos/*.jpg`
 - Aucune base de données, 100 % statique (SSG)
 
 ## Pages
 
-| Route          | Contenu                                                            |
-| -------------- | ------------------------------------------------------------------ |
-| `/`            | Accueil : hero « Reprenez le contrôle », « Deux solutions, un même engagement », services, carte de France, téléchargement de l'app |
-| `/pro`         | Vroom Pro : avantages, étapes, offre 69,90 €/mois, témoignage       |
-| `/contact`     | Moyens de contact, FAQ (accordéon), formulaire de contact           |
-| `/a-propos`    | Mission, engagements, **développé par Riviera Flow (Sophia Antipolis — rivieraflow.com)** |
-| `/entreprises` | Solutions flottes & partenariats entreprises                        |
+| Route             | Contenu                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `/`               | Accueil : hero « La liberté de rouler, en toute confiance », cartes Particuliers / Vroom Pro, réassurance |
+| `/particuliers`   | Parcours (demande → devis → intervention), services, application, zones, FAQ                |
+| `/professionnels` | Vroom Pro : atouts (sans abonnement, 15 % de commission), étapes, app Pro, engagements, FAQ  |
+| `/mission`        | Histoire, valeurs, ambition, **développé par Riviera Flow (Sophia Antipolis — rivieraflow.com)** |
+| `/contact`        | Choix particulier / pro, formulaire (`?sujet=pro` pré-remplit le sujet), coordonnées, FAQ    |
+
+Anciennes routes redirigées (301, `next.config.mjs`) : `/pro` → `/professionnels`, `/a-propos` → `/mission`, `/entreprises` → `/contact`.
 
 ## Lancer en local
 
@@ -63,10 +65,10 @@ Le `Dockerfile` produit une image autonome (`.next/standalone` + `public` + `.ne
 
 ```
 app/            # pages (App Router) + layout + globals.css + icon.svg
-components/     # Header, Footer, HeroPhoto, Visual, icônes SVG, mockup app, FAQ, formulaire
+components/     # Header, Footer, PageHero, Blocks (réassurance, étapes, bandeau jaune), icônes SVG, FAQ, formulaire
 lib/img.ts      # chemins des photos (public/images/photos)
-design/maquettes/  # maquettes client RIV-512 (source des photos)
+design/maquettes/  # maquettes du kit designer (source des photos)
 scripts/extract-photos.py  # découpe + nettoyage + upscale des photos depuis les maquettes
-                   # (pip install opencv-python-headless numpy ; python3 scripts/extract-photos.py)
+                   # (voir l'en-tête du script : opencv, torch CPU, spandrel, modèle RealESRGAN_x4plus)
 app/icon.svg    # favicon (V jaune)
 ```

@@ -285,3 +285,80 @@ export const IconPlay = ({ className }: P) => (
     <path d="M4 3.5v17a1 1 0 0 0 1.5.9l14-8.5a1 1 0 0 0 0-1.7l-14-8.5A1 1 0 0 0 4 3.5z" />
   </svg>
 );
+
+export const IconCoins = ({ className }: P) => (
+  <Svg className={className}>
+    <ellipse cx="12" cy="6" rx="7" ry="3" />
+    <path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
+    <path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4" />
+    <path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4" />
+  </Svg>
+);
+
+export const IconLock = ({ className }: P) => (
+  <Svg className={className}>
+    <rect x="4" y="10" width="16" height="11" rx="2" />
+    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    <path d="M12 14.5v2.5" />
+  </Svg>
+);
+
+export const IconLayers = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="m12 3 9 5-9 5-9-5 9-5z" />
+    <path d="m3 13 9 5 9-5" />
+  </Svg>
+);
+
+export const IconSend = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M21 3 10 14" />
+    <path d="M21 3 14.5 21l-4.5-7-7-4.5L21 3z" />
+  </Svg>
+);
+
+export const IconPlayCircle = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M7 4.5v15L19.5 12 7 4.5z" fill="currentColor" stroke="none" />
+  </Svg>
+);
+
+export const IconSmartphone = ({ className }: P) => (
+  <Svg className={className}>
+    <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+    <path d="M11 18.5h2" />
+  </Svg>
+);
+
+export const IconHeadset = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+    <rect x="3" y="14" width="4" height="6" rx="1.5" />
+    <rect x="17" y="14" width="4" height="6" rx="1.5" />
+    <path d="M19 20a3 3 0 0 1-3 2h-2" />
+  </Svg>
+);
+
+export const IconHandshake = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="m11 17 2 2a1.4 1.4 0 0 0 2-2" />
+    <path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.2 3.2 0 0 1 4-.4l.5.3a2 2 0 0 0 1.5.3L21 6" />
+    <path d="m21 3 1 10h-2" />
+    <path d="M3 3 2 13l6.5 6.5a1.4 1.4 0 0 0 2-2" />
+    <path d="M3 4h8" />
+  </Svg>
+);
+
+export const IconCheckCircle = ({ className }: P) => (
+  <Svg className={className}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8 12 3 3 5-6" />
+  </Svg>
+);
+
+export const IconTrendUp = ({ className }: P) => (
+  <Svg className={className}>
+    <path d="m3 17 6-6 4 4 8-8" />
+    <path d="M15 7h6v6" />
+  </Svg>
+);

@@ -1,6 +1,5 @@
 """
-Extrait les photos des maquettes client (design/maquettes/*.png, générées par
-ChatGPT) pour les utiliser telles quelles sur le site : même scènes, même
+Extrait les photos des maquettes client (design/maquettes/*.png, kit designer) pour les utiliser telles quelles sur le site : même scènes, même
 lumière, même identité visuelle que les maquettes validées.
 
 Pour chaque visuel : découpe -> effacement (inpainting) des éléments d'UI
@@ -30,56 +29,28 @@ OUT = ROOT / "public" / "images" / "photos"
 #  zone = (x0, y0, x1, y1, mode) ; mode "box" = rectangle plein,
 #  "text" = uniquement les pixels clairs (texte/icône) de la zone.
 CROPS = {
-    # Accueil — hero : automobiliste au bord de la route, dépanneuse qui arrive
-    "hero-accueil": ("4-accueil.png", (352, 54, 836, 374), [], 2),
-    # Accueil — "Pourquoi Vroom existe" : conductrice seule dans sa voiture la nuit
-    "conductrice-nuit": ("4-accueil.png", (372, 380, 836, 596), [], 2),
-    # Accueil — "La liberté de rouler" : famille en voiture au coucher du soleil
-    "famille-route": ("4-accueil.png", (50, 1127, 388, 1289), [], 3),
-    # Accueil — "Où va Vroom" : carte de France réseau néon
-    "carte-france": ("4-accueil.png", (405, 1466, 786, 1664), [], 2),
-    # Accueil — carte Particuliers : femme au téléphone, capot ouvert
-    "carte-particuliers": (
-        "1-accueil-cartes.png",
-        (48, 150, 610, 650),
-        [(72, 176, 148, 252, "box")],
-        2,
-    ),
-    # Accueil — carte Pros : dépanneur avec tablette devant sa dépanneuse
-    "carte-pros": (
-        "1-accueil-cartes.png",
-        (925, 150, 1484, 630),
-        [(950, 176, 1026, 252, "box")],
-        2,
-    ),
-    # Pro — hero : dépanneur souriant, téléphone en main
-    "hero-pro": (
-        "2-pro.png",
-        (540, 62, 1024, 440),
-        [(762, 280, 980, 426, "box")],
-        2,
-    ),
-    # Pro — "La liberté de travailler" : mécanicien sous le capot
-    "mecanicien-capot": (
-        "2-pro.png",
-        (506, 1167, 962, 1362),
-        [(748, 1252, 946, 1300, "box"), (748, 1300, 946, 1326, "text")],
-        2,
-    ),
-    # Pro — "Statut Vroom Pro" : dépanneuse dans la pénombre
-    "depanneuse-statut": (
-        "2-pro.png",
-        (55, 878, 298, 1136),
-        [(92, 905, 296, 1040, "text")],
-        2,
-    ),
-    # Contact — hero : conseillère support avec casque + V néon
-    "hero-contact": (
-        "3-contact.png",
-        (506, 62, 1024, 440),
-        [(810, 298, 982, 426, "box")],
-        2,
-    ),
+    # Accueil — hero : route au coucher du soleil, voiture noire
+    "hero-accueil": ("01-accueil.png", (880, 78, 1672, 440), [], 2),
+    # Accueil — fond de la carte Vroom Pro : servante d'atelier
+    "outils-pro": ("01-accueil.png", (1405, 470, 1618, 805), [], 2),
+    # Particuliers — hero : automobiliste adossé à sa voiture, triangle
+    "hero-particuliers": ("02-particuliers.png", (560, 44, 1024, 358), [], 2),
+    # Particuliers — l'application (deux écrans)
+    "app-particuliers": ("02-particuliers.png", (120, 780, 450, 1090), [], 2),
+    # Particuliers — bandeau final : rétroviseur au coucher du soleil
+    "cta-route": ("02-particuliers.png", (34, 1400, 300, 1515), [], 3),
+    # Professionnels — hero : dépanneur Vroom Pro devant sa dépanneuse
+    "hero-pro": ("03-professionnels.png", (790, 56, 1536, 452), [], 2),
+    # Professionnels — l'application Vroom Pro (deux écrans)
+    "app-pro": ("03-professionnels.png", (965, 605, 1475, 948), [], 2),
+    # Mission — hero : route sinueuse et rétroviseur
+    "hero-mission": ("04-mission.png", (650, 58, 1024, 418), [], 2),
+    # Mission — notre histoire : mécanicien de dos, veste Vroom
+    "mecanicien-dos": ("04-mission.png", (56, 456, 458, 742), [], 2),
+    # Mission — notre ambition : conducteur à sa fenêtre
+    "ambition": ("04-mission.png", (540, 1196, 1024, 1536), [], 2),
+    # Contact — hero : phare de voiture au crépuscule
+    "hero-contact": ("05-contact.png", (680, 56, 1199, 312), [], 2),
 }
 
 

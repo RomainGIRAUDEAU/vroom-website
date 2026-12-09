@@ -18,9 +18,10 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-inter)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        site: "1200px",
+        site: "1240px",
       },
       boxShadow: {
         "yellow-glow": "0 0 60px rgba(255,214,10,0.25)",

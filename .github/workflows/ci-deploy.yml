@@ -72,7 +72,7 @@ jobs:
       - name: Smoke test
         run: |
           URL=$(gcloud run services describe "${SERVICE}" --project "${PROJECT_ID}" --region "${REGION}" --format='value(status.url)')
-          for p in / /pro /contact /a-propos /entreprises; do
+          for p in / /particuliers /professionnels /mission /contact; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "${URL}${p}")
             echo "${code} ${p}"
             [ "${code}" = "200" ] || exit 1

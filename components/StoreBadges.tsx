@@ -5,26 +5,22 @@ const APP_STORE = process.env.NEXT_PUBLIC_APP_STORE_URL || "/contact";
 const PLAY_STORE = process.env.NEXT_PUBLIC_PLAY_STORE_URL || "/contact";
 
 export default function StoreBadges({ className = "" }: { className?: string }) {
+  const badge =
+    "flex items-center gap-2.5 rounded-lg border border-white/40 bg-black px-3.5 py-2 transition-colors hover:border-vroom-yellow/70";
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
-      <a
-        href={APP_STORE}
-        className="flex items-center gap-3 rounded-xl border border-white/15 bg-black px-4 py-2.5 transition-colors hover:border-vroom-yellow/60"
-      >
+      <a href={APP_STORE} className={badge}>
         <IconApple className="h-6 w-6 text-white" />
         <span className="text-left leading-tight">
-          <span className="block text-[9px] uppercase tracking-wide text-zinc-400">Télécharger dans</span>
-          <span className="block text-sm font-bold text-white">l&apos;App Store</span>
+          <span className="block text-[9px] text-zinc-300">Télécharger sur</span>
+          <span className="block text-sm font-semibold text-white">l&apos;App Store</span>
         </span>
       </a>
-      <a
-        href={PLAY_STORE}
-        className="flex items-center gap-3 rounded-xl border border-white/15 bg-black px-4 py-2.5 transition-colors hover:border-vroom-yellow/60"
-      >
-        <IconPlay className="h-5 w-5 text-vroom-yellow" />
+      <a href={PLAY_STORE} className={badge}>
+        <IconPlay className="h-5 w-5 text-white" />
         <span className="text-left leading-tight">
-          <span className="block text-[9px] uppercase tracking-wide text-zinc-400">Disponible sur</span>
-          <span className="block text-sm font-bold text-white">Google Play</span>
+          <span className="block text-[9px] text-zinc-300">Disponible sur</span>
+          <span className="block text-sm font-semibold text-white">Google Play</span>
         </span>
       </a>
     </div>

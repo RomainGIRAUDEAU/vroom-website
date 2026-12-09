@@ -1,167 +1,167 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import HeroPhoto from "@/components/HeroPhoto";
+import { Suspense } from "react";
 import { IMG } from "@/lib/img";
-import Faq from "@/components/Faq";
+import PageHero from "@/components/PageHero";
+import Faq, { FAQ_CONTACT } from "@/components/Faq";
 import ContactForm from "@/components/ContactForm";
-import StoreBadges from "@/components/StoreBadges";
-import PhoneMockup from "@/components/PhoneMockup";
+import { TrustBar } from "@/components/Blocks";
 import {
   IconArrowRight,
-  IconChat,
-  IconClock,
+  IconBolt,
+  IconHandshake,
   IconMail,
   IconPhone,
   IconPin,
+  IconShield,
+  IconStar,
   IconUser,
   IconWrench,
 } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Contact — Une question ? Nous sommes là pour vous",
+  title: "Contact — Échangeons ensemble",
   description:
-    "Contactez l'équipe Vroom : téléphone, email, chat en direct. Réponse moyenne en 15 minutes, 7j/7.",
+    "Une question, un besoin, un partenariat ? Écrivez à l'équipe Vroom via le formulaire ou à contact@vroompro.app.",
 };
 
 /* ---------------------------------- HERO ---------------------------------- */
 
-function ContactHero() {
+function Hero() {
   return (
-    <section className="relative overflow-hidden lg:min-h-[600px]">
-      <HeroPhoto
-        src={IMG.heroContact}
-        alt="Conseillère du support Vroom avec son casque, souriante, devant un V néon"
-        position="40% center"
-      >
-        <div className="absolute bottom-6 right-4 hidden w-[220px] rounded-2xl border border-white/10 bg-black/75 p-5 backdrop-blur-md md:block lg:bottom-14 lg:right-[max(1.25rem,calc((100vw-1200px)/2+2rem))]">
-          <div className="flex items-start gap-3">
-            <IconClock className="h-8 w-8 shrink-0 text-vroom-yellow" />
-            <div>
-              <p className="text-xs font-semibold text-zinc-200">Réponse moyenne</p>
-              <p className="mt-1 text-2xl font-extrabold">15 min</p>
-            </div>
-          </div>
-          <p className="mt-3 text-xs leading-relaxed text-zinc-400">Nous nous engageons à vous répondre rapidement.</p>
-        </div>
-      </HeroPhoto>
-      <div className="container-site relative -mt-12 pb-16 lg:mt-0 lg:flex lg:min-h-[600px] lg:items-center lg:pb-10 lg:pt-24">
-        <div className="max-w-xl">
-          <span className="text-sm font-semibold uppercase tracking-wide text-vroom-yellow">Contactez-nous</span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight md:text-[3.4rem]">
-            Une question ?
-            <br />
-            <span className="text-vroom-yellow">Nous sommes là</span>
-            <br />
-            pour vous.
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-zinc-300 md:text-lg">
-            Notre équipe vous répond rapidement et vous accompagne dans toutes vos demandes.
-          </p>
-          <div className="mt-8 grid max-w-[36rem] gap-3 sm:grid-cols-2">
-            <Link href="#formulaire" className="card-hover flex items-center gap-3 bg-black/60 p-4 backdrop-blur">
-              <IconUser className="h-7 w-7 shrink-0 text-vroom-yellow" />
-              <span>
-                <span className="block text-sm font-bold">Je suis un particulier</span>
-                <span className="block text-[11px] text-zinc-400">Besoin d&apos;aide ou d&apos;assistance</span>
-              </span>
-            </Link>
-            <Link href="/pro" className="card-hover flex items-center gap-3 bg-black/60 p-4 backdrop-blur">
-              <IconWrench className="h-7 w-7 shrink-0 text-vroom-yellow" />
-              <span>
-                <span className="block text-sm font-bold">Je suis un professionnel</span>
-                <span className="block text-[11px] text-zinc-400">Mécanicien ou remorqueur partenaire</span>
-              </span>
-            </Link>
-          </div>
-        </div>
+    <PageHero
+      src={IMG.heroContact}
+      alt="Phare d'une voiture noire au crépuscule"
+      position="70% center"
+      photoWidth="lg:w-[52%]"
+    >
+      <div className="max-w-3xl pb-10">
+        <p className="text-sm font-medium uppercase tracking-[0.08em] text-zinc-200 md:text-base">Contact</p>
+        <h1 className="h1 mt-3 !text-[2.6rem] sm:!text-5xl lg:!text-[3.4rem]">
+          Échangeons <span className="text-vroom-yellow">ensemble.</span>
+        </h1>
+        <p className="mt-4 text-base leading-relaxed text-zinc-200 md:text-xl">
+          Une question, un besoin, un partenariat ?
+          <br />
+          Notre équipe vous répond rapidement.
+        </p>
       </div>
-    </section>
+    </PageHero>
   );
 }
 
-/* ------------------------------ MOYENS DE CONTACT -------------------------- */
+/* ------------------------------ PROFIL (CHOIX) ----------------------------- */
+
+function Profiles() {
+  const cards = [
+    {
+      icon: IconUser,
+      title: "Vous êtes un particulier ?",
+      text: "Une question sur un service, une intervention ou l'utilisation de l'application ?",
+      href: "/contact?sujet=particulier#formulaire",
+      highlight: false,
+    },
+    {
+      icon: IconWrench,
+      title: "Vous êtes un professionnel ?",
+      text: "Vous souhaitez rejoindre Vroom, devenir partenaire ou en savoir plus sur le fonctionnement ?",
+      href: "/contact?sujet=pro#formulaire",
+      highlight: true,
+    },
+  ];
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      {cards.map((c) => (
+        <Link
+          key={c.title}
+          href={c.href}
+          className={`group flex items-center gap-5 rounded-2xl border bg-vroom-card/90 p-5 transition-colors hover:border-vroom-yellow md:p-6 ${
+            c.highlight ? "border-vroom-yellow/80" : "border-white/15"
+          }`}
+        >
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-vroom-yellow/15 text-vroom-yellow">
+            <c.icon className="h-8 w-8" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-display text-lg font-bold md:text-xl">{c.title}</span>
+            <span className="mt-1.5 block text-sm leading-relaxed text-zinc-300">{c.text}</span>
+          </span>
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 transition-colors group-hover:border-vroom-yellow group-hover:text-vroom-yellow">
+            <IconArrowRight className="h-5 w-5" />
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------- FORMULAIRE + INFOS + FAQ ------------------------- */
 
 const CONTACTS = [
-  { icon: IconPhone, title: "Téléphone", lines: ["04 11 93 00 00", "Lun - Dim : 7h - 22h"] },
-  { icon: IconMail, title: "Email", lines: ["contact@vroompro.app", "Réponse sous 24h"] },
-  { icon: IconChat, title: "Chat en direct", lines: ["Disponible dans l'app", "7j/7 - 7h à 22h"] },
-  { icon: IconPin, title: "Adresse", lines: ["Vroom SAS", "123 Avenue de la Liberté", "30900 Nîmes, France"] },
+  { icon: IconPhone, title: "Téléphone", value: "04 11 93 00 00", href: "tel:+33411930000", note: "Lun. – Sam. 9h – 19h" },
+  { icon: IconMail, title: "E-mail", value: "contact@vroompro.app", href: "mailto:contact@vroompro.app", note: "Réponse sous 24 h" },
+  { icon: IconPin, title: "Siège", value: "Nîmes, France" },
 ];
 
-function ContactWays() {
+function Main() {
   return (
-    <section className="pb-12 md:pb-16">
+    <section className="pb-12 pt-8">
       <div className="container-site">
-        <h2 className="text-center text-2xl font-bold">Nos moyens de contact</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CONTACTS.map((c) => (
-            <div key={c.title} className="card-hover flex items-start gap-4 p-6">
-              <c.icon className="h-8 w-8 shrink-0 text-vroom-yellow" />
-              <div>
-                <h3 className="font-bold">{c.title}</h3>
-                {c.lines.map((l, i) => (
-                  <p key={l} className={`mt-1 text-[13px] ${i === 0 ? "text-zinc-200" : "text-zinc-400"}`}>{l}</p>
+        <Profiles />
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div id="formulaire" className="scroll-mt-24 rounded-2xl border border-white/10 bg-vroom-card p-6 md:p-8">
+            <h2 className="mb-6 text-2xl font-bold md:text-[1.9rem]">Envoyez-nous un message</h2>
+            <Suspense>
+              <ContactForm />
+            </Suspense>
+          </div>
+          <div className="flex flex-col gap-6">
+            <div className="rounded-2xl border border-white/10 bg-vroom-card p-6 md:p-7">
+              <h2 className="text-xl font-bold md:text-2xl">Autres moyens de nous contacter</h2>
+              <ul className="mt-5 divide-y divide-white/10">
+                {CONTACTS.map((c) => (
+                  <li key={c.title} className="flex items-center gap-4 py-3.5">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-vroom-yellow/15 text-vroom-yellow">
+                      <c.icon className="h-6 w-6" />
+                    </span>
+                    <span className="flex-1">
+                      <span className="block font-semibold">{c.title}</span>
+                      {c.href ? (
+                        <a href={c.href} className="text-zinc-200 hover:text-vroom-yellow">
+                          {c.value}
+                        </a>
+                      ) : (
+                        <span className="text-zinc-200">{c.value}</span>
+                      )}
+                    </span>
+                    {c.note && <span className="max-w-[9rem] text-right text-sm text-zinc-400">{c.note}</span>}
+                  </li>
                 ))}
+              </ul>
+            </div>
+            <div id="faq" className="scroll-mt-24 rounded-2xl border border-white/10 bg-vroom-card p-6 md:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-xl font-bold md:text-2xl">Questions fréquentes</h2>
+                <Link href="/particuliers#faq" className="btn-line-yellow !px-4 !py-2 !text-xs">
+                  Voir toute la FAQ
+                  <IconArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className="mt-3">
+                <Faq items={FAQ_CONTACT} variant="lines" />
               </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------ FAQ + FORMULAIRE --------------------------- */
-
-function FaqAndForm() {
-  return (
-    <section id="faq" className="section-pad scroll-mt-24 border-t border-white/5">
-      <div className="container-site grid gap-12 lg:grid-cols-[1fr_auto_1.15fr]">
-        <div>
-          <h2 className="h2">Foire aux questions</h2>
-          <div className="mt-8">
-            <Faq />
-          </div>
-          <Link
-            href="#faq"
-            className="btn-ghost-dark mt-6 w-full sm:w-auto"
-          >
-            <IconChat className="h-4 w-4" />
-            Voir toutes les questions fréquentes
-            <IconArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <span aria-hidden className="hidden w-px bg-white/10 lg:block" />
-        <div id="formulaire" className="scroll-mt-24">
-          <h2 className="h2">Envoyez-nous un message</h2>
-          <p className="lead mt-4">Remplissez le formulaire, nous vous répondrons dans les plus brefs délais.</p>
-          <div className="mt-8">
-            <ContactForm />
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ----------------------------------- CTA ----------------------------------- */
-
-function AppCta() {
-  return (
-    <section className="py-12 md:py-16">
-      <div className="container-site">
-        <div className="relative grid items-center gap-8 overflow-hidden rounded-3xl border border-white/10 bg-vroom-card px-8 pt-8 md:px-12 lg:grid-cols-[220px_1fr_auto] lg:pt-0">
-          <div className="hidden h-[190px] self-end overflow-hidden lg:block">
-            <PhoneMockup className="mt-6 origin-top -rotate-12 scale-[0.72]" />
-          </div>
-          <div className="lg:py-10">
-            <h2 className="text-2xl font-bold md:text-3xl">Besoin d&apos;une assistance immédiate ?</h2>
-            <p className="mt-3 max-w-md text-zinc-300">
-              Ouvrez l&apos;application Vroom et trouvez un professionnel disponible en quelques clics.
-            </p>
-          </div>
-          <StoreBadges className="pb-8 lg:justify-end lg:pb-0" />
-        </div>
+        <TrustBar
+          className="mt-14"
+          items={[
+            { icon: IconShield, label: "Une équipe réactive" },
+            { icon: IconBolt, label: "Une réponse rapide" },
+            { icon: IconHandshake, label: "Un accompagnement dédié" },
+            { icon: IconStar, label: "Une relation de confiance" },
+          ]}
+        />
       </div>
     </section>
   );
@@ -170,10 +170,8 @@ function AppCta() {
 export default function ContactPage() {
   return (
     <>
-      <ContactHero />
-      <ContactWays />
-      <FaqAndForm />
-      <AppCta />
+      <Hero />
+      <Main />
     </>
   );
 }

@@ -1,14 +1,15 @@
-// Photos du site : extraites des maquettes client (design/maquettes) par
-// scripts/extract-photos.py, servies depuis /public/images/photos.
+// Photos du site : extraites des maquettes du kit designer (design/maquettes)
+// par scripts/extract-photos.py, servies depuis /public/images/photos.
 export const IMG = {
   heroAccueil: "/images/photos/hero-accueil.jpg",
-  conductriceNuit: "/images/photos/conductrice-nuit.jpg",
-  familleRoute: "/images/photos/famille-route.jpg",
-  carteFrance: "/images/photos/carte-france.jpg",
-  carteParticuliers: "/images/photos/carte-particuliers.jpg",
-  cartePros: "/images/photos/carte-pros.jpg",
+  outilsPro: "/images/photos/outils-pro.jpg",
+  heroParticuliers: "/images/photos/hero-particuliers.jpg",
+  appParticuliers: "/images/photos/app-particuliers.jpg",
+  ctaRoute: "/images/photos/cta-route.jpg",
   heroPro: "/images/photos/hero-pro.jpg",
-  mecanicienCapot: "/images/photos/mecanicien-capot.jpg",
-  depanneuseStatut: "/images/photos/depanneuse-statut.jpg",
+  appPro: "/images/photos/app-pro.jpg",
+  heroMission: "/images/photos/hero-mission.jpg",
+  mecanicienDos: "/images/photos/mecanicien-dos.jpg",
+  ambition: "/images/photos/ambition.jpg",
   heroContact: "/images/photos/hero-contact.jpg",
 } as const;
