@@ -9,7 +9,6 @@ import {
   IconBattery,
   IconCheck,
   IconCoins,
-  IconDownload,
   IconLock,
   IconPin,
   IconPlayCircle,
@@ -51,10 +50,6 @@ function Hero() {
           fiable, près de vous, rapidement.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="#application" className="btn-yellow !rounded-full !px-7">
-            Télécharger Vroom
-            <IconDownload className="h-4 w-4" />
-          </Link>
           <Link href="#comment-ca-marche" className="btn !rounded-full border border-white/70 bg-black/30 text-white backdrop-blur hover:border-vroom-yellow hover:text-vroom-yellow">
             <IconPlayCircle className="h-3.5 w-3.5" />
             Voir comment ça marche

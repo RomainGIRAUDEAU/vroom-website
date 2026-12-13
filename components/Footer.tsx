@@ -35,7 +35,7 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-[#070707]">
       <div className="container-site grid gap-12 py-14 md:grid-cols-[1.2fr_2fr]">
         <div>
-          <Logo />
+          <Logo variant="full" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">
             La liberté de rouler, <span className="text-vroom-yellow">en toute confiance.</span>
           </p>
