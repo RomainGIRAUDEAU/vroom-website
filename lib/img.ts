@@ -1,5 +1,5 @@
-// Photos du site : extraites des maquettes du kit designer (design/maquettes)
-// par scripts/extract-photos.py, servies depuis /public/images/photos.
+// Photos du site : versions réalistes fournies par le client (Vroom-photos-realistes.zip)
+// (app-particuliers / app-pro : extraites des maquettes), servies depuis /public/images/photos.
 export const IMG = {
   heroAccueil: "/images/photos/hero-accueil.jpg",
   outilsPro: "/images/photos/outils-pro.jpg",
