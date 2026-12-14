@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IMG } from "@/lib/img";
 import PageHero from "@/components/PageHero";
+import { PhonesPro } from "@/components/PhoneMockups";
 import Faq, { FAQ_PRO } from "@/components/Faq";
 import { StepNumber, TrustBar } from "@/components/Blocks";
 import {
@@ -174,13 +175,9 @@ function HowItWorks() {
         </div>
         <div id="application" className="relative mx-auto w-full max-w-md scroll-mt-24">
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 rounded-full bg-vroom-yellow/20 blur-3xl" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={IMG.appPro}
-            alt="Application Vroom Pro : écran « Prêt à intervenir » avec zone d'intervention, et écran « Nouvelle demande » avec bouton Accepter l'intervention"
-            loading="lazy"
-            className="relative w-full [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
-          />
+          <div className="relative py-4">
+            <PhonesPro />
+          </div>
         </div>
       </div>
     </section>

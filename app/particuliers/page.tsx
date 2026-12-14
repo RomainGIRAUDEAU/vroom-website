@@ -3,6 +3,7 @@ import Link from "next/link";
 import { IMG } from "@/lib/img";
 import PageHero from "@/components/PageHero";
 import StoreBadges from "@/components/StoreBadges";
+import { PhonesParticuliers } from "@/components/PhoneMockups";
 import Faq, { FAQ_PARTICULIERS } from "@/components/Faq";
 import { StepNumber, YellowCta } from "@/components/Blocks";
 import {
@@ -172,13 +173,9 @@ function AppSection() {
       <div className="container-site grid items-center gap-10 lg:grid-cols-2">
         <div className="relative mx-auto w-full max-w-md">
           <div aria-hidden className="absolute inset-0 rounded-full bg-vroom-yellow/10 blur-3xl" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={IMG.appParticuliers}
-            alt="Écrans de l'application Vroom : accueil « En panne ? » et choix du service (batterie, crevaison, entretien, remorquage, vérification)"
-            loading="lazy"
-            className="relative w-full rounded-3xl [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)]"
-          />
+          <div className="relative py-4">
+            <PhonesParticuliers />
+          </div>
         </div>
         <div>
           <h2 className="h2">
