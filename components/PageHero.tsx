@@ -22,7 +22,7 @@ export default function PageHero({
 }) {
   return (
     <section className={`relative overflow-hidden ${className}`}>
-      <div className={`absolute inset-x-0 top-0 h-[360px] sm:h-[440px] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto ${photoWidth}`}>
+      <div className={`absolute inset-x-0 top-0 h-[360px] sm:h-[440px] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:max-w-[860px] ${photoWidth}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
