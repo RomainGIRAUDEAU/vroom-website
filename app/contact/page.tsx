@@ -11,7 +11,6 @@ import {
   IconBolt,
   IconHandshake,
   IconMail,
-  IconPhone,
   IconPin,
   IconShield,
   IconStar,
@@ -98,9 +97,8 @@ function Profiles() {
 /* ------------------------- FORMULAIRE + INFOS + FAQ ------------------------- */
 
 const CONTACTS = [
-  { icon: IconPhone, title: "Téléphone", value: "04 11 93 00 00", href: "tel:+33411930000", note: "Lun. – Sam. 9h – 19h" },
   { icon: IconMail, title: "E-mail", value: "contact@vroompro.app", href: "mailto:contact@vroompro.app", note: "Réponse sous 24 h" },
-  { icon: IconPin, title: "Siège", value: "Nîmes, France" },
+  { icon: IconPin, title: "Siège", value: "Marguerittes (Gard), France" },
 ];
 
 function Main() {

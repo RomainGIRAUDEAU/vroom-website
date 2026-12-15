@@ -130,7 +130,7 @@ export default function ContactForm() {
         />
         <span>
           J&apos;accepte que mes données soient utilisées pour traiter ma demande.{" "}
-          <a href="/mission" className="text-vroom-yellow underline underline-offset-2">Voir la politique de confidentialité</a>.
+          <a href="/politique-de-confidentialite" target="_blank" className="text-vroom-yellow underline underline-offset-2">Voir la politique de confidentialité</a>.
         </span>
       </label>
       {error && (

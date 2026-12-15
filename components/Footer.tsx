@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { CGS_PDF } from "@/lib/legal/types";
 
 const COLS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -63,10 +64,11 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col items-center justify-between gap-3 py-5 text-xs text-zinc-500 md:flex-row">
           <p>© {new Date().getFullYear()} Vroom SAS - Tous droits réservés.</p>
-          <div className="flex gap-6">
-            <Link href="/mission" className="transition-colors hover:text-zinc-300">Mentions légales</Link>
-            <Link href="/mission" className="transition-colors hover:text-zinc-300">CGU</Link>
-            <Link href="/mission" className="transition-colors hover:text-zinc-300">Politique de confidentialité</Link>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <Link href="/mentions-legales" className="transition-colors hover:text-zinc-300">Mentions légales</Link>
+            <Link href="/cgu" className="transition-colors hover:text-zinc-300">CGU</Link>
+            <a href={CGS_PDF} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-zinc-300">CGS Pro (PDF)</a>
+            <Link href="/politique-de-confidentialite" className="transition-colors hover:text-zinc-300">Politique de confidentialité</Link>
           </div>
         </div>
       </div>

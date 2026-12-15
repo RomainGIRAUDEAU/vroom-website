@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IMG } from "@/lib/img";
+import { CGS_PDF } from "@/lib/legal/types";
 import PageHero from "@/components/PageHero";
 import { PhonesPro } from "@/components/PhoneMockups";
 import Faq, { FAQ_PRO } from "@/components/Faq";
@@ -217,6 +218,13 @@ function ProFaq() {
             <IconPhone className="h-4 w-4" />
             Être contacté
           </Link>
+          <p className="mt-6 text-sm text-zinc-400">
+            Les conditions de la collaboration sont fixées par nos{" "}
+            <a href={CGS_PDF} target="_blank" rel="noopener noreferrer" className="text-vroom-yellow underline underline-offset-2 hover:text-yellow-300">
+              Conditions générales de services (PDF)
+            </a>
+            .
+          </p>
         </div>
         <Faq items={FAQ_PRO} />
       </div>
